@@ -3,11 +3,13 @@ import {
   Bell,
   BellOff,
   CheckCircle2,
+  Download,
   Monitor,
   Moon,
   Save,
   Send,
   ShieldAlert,
+  Smartphone,
   Sun,
   User as UserIcon,
 } from 'lucide-react';
@@ -15,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { useTasks } from '../context/TaskContext';
+import { usePWAInstall } from '../hooks/usePWAInstall';
 import { reminderService } from '../services/reminderService';
 import { notificationService, type PermissionState } from '../services/notificationService';
 import { Button, Switch } from '../components/ui';
@@ -26,6 +29,7 @@ export function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const { addToast } = useToast();
   const { refreshNotifications } = useTasks();
+  const { canInstall, isInstalled, install } = usePWAInstall();
 
   const [name, setName] = useState(user?.name || '');
   const [savingProfile, setSavingProfile] = useState(false);
@@ -185,6 +189,44 @@ export function SettingsPage() {
           </Button>
         </div>
       </form>
+
+      {/* Mobile App (PWA) Install */}
+      <div className="tf-card p-5 space-y-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <Smartphone className="h-4.5 w-4.5 text-[var(--accent-2)]" />
+            <div>
+              <h3 className="text-sm font-semibold text-[var(--text)]">Mobile App (Install PWA)</h3>
+              <p className="text-xs text-[var(--text-muted)]">
+                Install TaskFlow AI on your phone home screen for fullscreen app experience &amp; offline support.
+              </p>
+            </div>
+          </div>
+          {isInstalled ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-500">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Installed
+            </span>
+          ) : canInstall ? (
+            <Button size="sm" onClick={install}>
+              <Download className="h-4 w-4" />
+              Install App
+            </Button>
+          ) : (
+            <span className="font-mono-tech text-[10px] uppercase text-[var(--text-muted)]">
+              Use browser menu
+            </span>
+          )}
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-[11px] text-[var(--text-muted)]">
+          <div className="rounded-xl bg-[var(--surface-muted)] p-3">
+            <strong className="text-[var(--text)]">Android (Chrome):</strong> Tap menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.
+          </div>
+          <div className="rounded-xl bg-[var(--surface-muted)] p-3">
+            <strong className="text-[var(--text)]">iPhone (Safari):</strong> Tap Share → <em>Add to Home Screen</em>.
+          </div>
+        </div>
+      </div>
 
       {/* Theme */}
       <div className="tf-card p-5 space-y-3">

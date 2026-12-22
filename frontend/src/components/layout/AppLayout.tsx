@@ -37,6 +37,9 @@ import { ReminderBanner } from '../reminders/ReminderBanner';
 import { ToastContainer } from '../common/Common';
 import { CommandPalette } from '../common/CommandPalette';
 import { VoiceTaskModal } from '../os/VoiceTaskModal';
+import { MobileBottomNav } from './MobileBottomNav';
+import { usePWAInstall } from '../../hooks/usePWAInstall';
+import { Download } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 const NAV_ITEMS = [
@@ -92,6 +95,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const { canInstall, install } = usePWAInstall();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -262,6 +266,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-2">
             <LiveClock />
 
+            {canInstall && (
+              <button
+                type="button"
+                onClick={install}
+                title="Install TaskFlow AI App"
+                className="tf-brand-orb inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-white cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Install App</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setVoiceOpen(true)}
@@ -366,13 +382,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Scrollable Content */}
-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
+        <main className="flex-1 overflow-y-auto px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-6">
           <div className="mx-auto max-w-6xl space-y-5">
             <ReminderBanner />
             {children}
           </div>
         </main>
       </div>
+
+      <MobileBottomNav
+        onQuickAdd={() => openCreateModal()}
+        onOpenMenu={() => setMobileOpen(true)}
+      />
 
       <CommandPalette />
       <VoiceTaskModal open={voiceOpen} onClose={() => setVoiceOpen(false)} />

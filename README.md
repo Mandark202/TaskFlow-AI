@@ -127,6 +127,31 @@ The Vite dev server automatically proxies `/api` requests to `http://127.0.0.1:8
 
 ---
 
+## Mobile App (PWA & Android APK)
+
+TaskFlow AI is configured as an **installable Progressive Web App (PWA)** with:
+- Web App Manifest ([manifest.webmanifest](frontend/public/manifest.webmanifest)) + PNG app icons (`192x192`, `512x512`, `apple-touch-icon.png`)
+- Offline app-shell caching in Service Worker (`frontend/public/sw.js`)
+- Native **mobile bottom tab bar** (`Home`, `Today`, `+ Quick Add`, `Focus`, `More`) with safe-area support
+- In-app **Install App** button (`Settings → Mobile App`)
+
+**Install on Phone:**
+- **Android (Chrome):** Menu (⋮) → **Install app** / **Add to Home screen**
+- **iPhone (Safari):** Share → **Add to Home Screen**
+
+**Optional Native Android APK (via Capacitor):**
+```bash
+cd frontend
+npm install @capacitor/core @capacitor/cli @capacitor/android
+npx cap init "TaskFlow AI" "com.taskflow.ai" --web-dir dist
+npm run build
+npx cap add android
+npx cap sync
+npx cap open android
+```
+
+---
+
 ## Implemented Features
 
 - **Authentication**: Register, Login, JWT session persistence, Profile editing.
