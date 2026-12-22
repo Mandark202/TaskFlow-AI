@@ -96,7 +96,7 @@ API docs: http://127.0.0.1:8000/docs
 cd frontend
 npm run dev
 ```
-Open: http://localhost:5173
+Open: http://localhost:5173 (or whichever port Vite prints in the terminal, e.g., `http://localhost:5174`, if port `5173` is already used by another project on your machine).
 
 The Vite dev server automatically proxies `/api` requests to `http://127.0.0.1:8000`.
 
